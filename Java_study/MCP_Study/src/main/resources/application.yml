@@ -1,0 +1,47 @@
+# Spring Boot应用配置
+
+# 服务器端口配置
+server:
+  port: 8080  # Web服务器监听的端口号
+
+# Spring应用配置
+spring:
+  application:
+    name: mcp-ordering-server  # 应用名称，用于日志和监控标识
+  
+  # Spring AI MCP Server配置
+  ai:
+    mcp:
+      server:
+        # MCP Server的名称，Client连接时会看到这个名称
+        name: food-ordering-service
+        
+        # MCP Server的版本号
+        version: 1.0.0
+        
+        # MCP Server的描述信息
+        description: 基于Spring AI MCP的订餐服务示例
+        
+        # SSE (Server-Sent Events) 传输配置
+        sse:
+          # 启用SSE端点
+          enabled: true
+          
+          # SSE端点的路径
+          endpoint: /mcp/sse
+          
+          # 消息端点路径（用于Client发送消息到Server）
+          message-endpoint: /mcp/message
+
+# 日志配置
+logging:
+  level:
+    # 设置MCP相关日志级别为DEBUG，方便学习和调试
+    org.springframework.ai.mcp: DEBUG
+    
+    # 设置应用日志级别为INFO
+    org.wc: INFO
+    
+  # 日志输出格式
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
